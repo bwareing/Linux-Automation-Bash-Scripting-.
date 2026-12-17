@@ -1,9 +1,31 @@
-echo "Date of script starting $(date -u)" >> script_log.txt
+if [ -f "script_log.txt" ]; then
+ echo "Log file found"
+else 
+ echo "Log file being made"
+ touch script_log.txt
+ fi
+ echo "Date of script starting $(date -u)" >> script_log.txt
+ if [ -w "script_log.txt" ]; then
+ echo "File can be wrote to"
+ else
+ echo "unable to write to log automation script."
+ exit
+ fi
 echo "Hello! My first Linux automation script."
 repeat_answer=True
 times_ran=1
+vaild_name_answer="False"
 while [ $repeat_answer = True ];do
 echo "times ran including this time : $times_ran "
+while [ "$vaild_name_answer" = "False" ]; do
+read name_answer
+if [ -z "$name_answer" ]; then
+ echo "name can't be blank"
+ vaild_name_answer="False"
+else
+ vaild_name_answer="True"
+ fi
+ done
 echo "Can you please tell me your name"
 read name_answer
 echo "User who ran script: $name_answer " >> script_log.txt
