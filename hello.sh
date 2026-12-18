@@ -1,10 +1,13 @@
+log_message(){
+ echo "[$(date -u  '+%Y-%m-%d %H:%M:%S')] $1" >> script_log.txt
+}
 if [ -f "script_log.txt" ]; then
  echo "Log file found"
 else 
  echo "Log file being made"
  touch script_log.txt
  fi
- echo "Date of script starting $(date -u)" >> script_log.txt
+ log_message "Script started: " 
  if [ -w "script_log.txt" ]; then
  echo "File can be wrote to"
  else
@@ -28,7 +31,7 @@ else
  done
 echo "Can you please tell me your name"
 read name_answer
-echo "User who ran script: $name_answer " >> script_log.txt
+log_message "User who ran script: $name_answer "
 echo "Thank you for telling me your name $name_answer"
 echo "Are you learning linux? (Y/N)"
 vaild_answer=False
@@ -52,10 +55,10 @@ echo "Do you want to run script again? (Y/N)"
     if [ "$repeat_answer" = "Y" ] || [ "$repeat_answer" = "y" ]; then
         repeat_answer=True
         ((times_ran++))
-        echo "Date of script starting again $(date -u)" >> script_log.txt
+        log_message "Date of script starting again "
     else
         repeat_answer=False
-        echo "Date of script ended $(date -u)" >> script_log.txt
-        echo "Number of times ran : $times_ran" >> script_log.txt
+        log_message "Date of script ended "
+        log_message "Number of times ran : $times_ran"
     fi
 done
